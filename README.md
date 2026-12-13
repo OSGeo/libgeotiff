@@ -91,4 +91,4 @@ To convert a projection metafile, an ESRI world file, and a raw TIFF file into a
 
 - [Safe Software](www.safe.com) who supported by upgrade to use the `EPSG 6.2.2` database for `libgeotiff 1.2.0`.
 
-- Many others who contributed before it occured to me to maintain credits.
+- Many others who contributed before it occurred to me to maintain credits.
