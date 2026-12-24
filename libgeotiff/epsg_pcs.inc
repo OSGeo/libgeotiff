@@ -15,8 +15,8 @@ ValuePair(PCS_Hjorsey_1955_Lambert, 3053)
 ValuePair(PCS_ISN93_Lambert_1993, 3057)
 ValuePair(PCS_ETRS89_Poland_CS2000_zone_5,2176)
 ValuePair(PCS_ETRS89_Poland_CS2000_zone_6,2177)
-ValuePair(PCS_ETRS89_Poland_CS2000_zone_7,2177)
-ValuePair(PCS_ETRS89_Poland_CS2000_zone_8,2178)
+ValuePair(PCS_ETRS89_Poland_CS2000_zone_7,2178)
+ValuePair(PCS_ETRS89_Poland_CS2000_zone_8,2179)
 ValuePair(PCS_ETRS89_Poland_CS92,2180)
 
 /* New PCS */
