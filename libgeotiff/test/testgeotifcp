@@ -66,6 +66,16 @@ $LISTGEO_EXE tmp_byte_v11.tif >> ${OUT}
 rm -f tmp_byte_v11.tif
 echo "" >> ${OUT}
 
+# Named Polish CS2000 zones must be written as their registered EPSG codes.
+for zone in 5 6 7 8; do
+    $LISTGEO_EXE -no_norm -no_corners ${DATA_DIR}/byte.tif | \
+        sed -e '/GTCitationGeoKey/d' -e "s/\(ProjectedCSTypeGeoKey (Short,1): \).*/\1PCS_ETRS89_Poland_CS2000_zone_${zone}/" > tmp_zone.txt
+    $EXE -g tmp_zone.txt ${DATA_DIR}/byte.tif tmp_zone.tif
+    printf "CS2000 zone %s: " "$zone" >> ${OUT}
+    $LISTGEO_EXE -no_corners tmp_zone.tif | sed -n 's/^PCS = \([0-9]*\).*/\1/p' >> ${OUT}
+done
+rm -f tmp_zone.txt tmp_zone.tif
+
 # do 'diff' with distribution results
 echo "diff ${OUT} with testgeotifcp_out.dist"
 diff -u ${OUT} ${TEST_CLI_DIR}/testgeotifcp_out.dist
