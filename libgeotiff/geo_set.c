@@ -157,6 +157,8 @@ int GTIFKeySet(GTIF *gtif, geokey_t keyID, tagtype_t type, int count,...)
     {
         /* We need to create the key */
         if (gtif->gt_num_keys == MAX_KEYS) return 0;
+        if (gtif->gt_nshorts + sizeof(KeyEntry)/sizeof(pinfo_t)
+            > 4 + MAX_VALUES) return 0;
         key = gtif->gt_keys + ++gtif->gt_num_keys;
         nIndex = gtif->gt_num_keys;
         gtif->gt_keyindex[ keyID ] = nIndex;

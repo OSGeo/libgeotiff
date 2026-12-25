@@ -138,6 +138,11 @@ GTIF* GTIFNewWithMethodsEx(void *tif, TIFFMethod* methods,
     }
     else
     {
+        if (gt->gt_nshorts > 4 + MAX_VALUES)
+        {
+            _GTIFFree(data);
+            goto failure;
+        }
         /* resize data array so it can be extended if needed */
         data = (pinfo_t*) _GTIFrealloc(data,(4+MAX_VALUES)*sizeof(pinfo_t));
     }
