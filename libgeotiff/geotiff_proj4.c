@@ -23,6 +23,17 @@
 #include "geo_tiffp.h"
 #include "proj.h"
 
+/* Enough for the longest value printed with %f here: sign, 309 digits, decimal
+ * point and up to 10 decimals. Values come from the file, so any double is
+ * possible. */
+#define MAX_DOUBLE_LEN 321
+
+/* A projection has at most 6 parameters, followed by 2 ellipsoid axes and the
+ * unit size. The rest is for the parameter names. */
+#define PROJ4_DEFN_SIZE (9 * MAX_DOUBLE_LEN + 256)
+#define PROJ4_UNITS_SIZE (MAX_DOUBLE_LEN + 32)
+#define PROJ4_LONGLAT_SIZE (2 * MAX_DOUBLE_LEN + 64)
+
 /************************************************************************/
 /*                      GTIFProj4AppendEllipsoid()                      */
 /************************************************************************/
@@ -854,7 +865,7 @@ int GTIFSetFromProj4( GTIF *gtif, const char *proj4 )
 char * GTIFGetProj4Defn( GTIFDefn * psDefn )
 
 {
-    char	szUnits[64];
+    char	szUnits[PROJ4_UNITS_SIZE];
 
     if( psDefn == NULL || !psDefn->DefnSet )
         return CPLStrdup("");
@@ -917,7 +928,7 @@ char * GTIFGetProj4Defn( GTIFDefn * psDefn )
 /* -------------------------------------------------------------------- */
 /*      Geographic.                                                     */
 /* -------------------------------------------------------------------- */
-    char szProjection[512];
+    char szProjection[PROJ4_DEFN_SIZE];
     szProjection[0] = '\0';
 
     if(psDefn->Model==ModelTypeGeographic)
@@ -1371,7 +1382,7 @@ int GTIFProj4FromLatLong( GTIFDefn * psDefn, int nPoints,
 
     PJ_CONTEXT* ctx = proj_context_create();
 
-    char szLongLat[256];
+    char szLongLat[PROJ4_LONGLAT_SIZE];
     strcpy(szLongLat, "+proj=longlat ");
     GTIFProj4AppendEllipsoid(psDefn, szLongLat);
 
@@ -1428,7 +1439,7 @@ int GTIFProj4ToLatLong( GTIFDefn * psDefn, int nPoints,
 
     PJ_CONTEXT* ctx = proj_context_create();
 
-    char szLongLat[256];
+    char szLongLat[PROJ4_LONGLAT_SIZE];
     strcpy(szLongLat, "+proj=longlat ");
     GTIFProj4AppendEllipsoid(psDefn, szLongLat);
 
