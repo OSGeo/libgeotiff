@@ -161,7 +161,8 @@ GTIF* GTIFNewWithMethodsEx(void *tif, TIFFMethod* methods,
     gt->gt_rev_major  = header->hdr_rev_major;
     gt->gt_rev_minor  = header->hdr_rev_minor;
 
-    const int bufcount = count + MAX_KEYS; /* allow for expansion */
+    /* allow for expansion, and for the unused key at index 0 */
+    const int bufcount = count + MAX_KEYS + 1;
 
     /* Get the PARAMS Tags, if any */
     if (tif == NULL
