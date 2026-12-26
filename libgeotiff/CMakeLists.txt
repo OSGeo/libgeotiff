@@ -103,8 +103,14 @@ endif (MSVC)
 # Search for dependencies
 
 
-# TIFF support - required, default=ON
-option(WITH_TIFF "Choose if TIFF support should be built" ON)
+# geo_tiffp.c and libxtiff use libtiff even when the utilities are disabled.
+if (DEFINED WITH_TIFF AND NOT WITH_TIFF)
+  message(WARNING "Ignoring WITH_TIFF=OFF: libgeotiff requires libtiff.")
+endif ()
+FIND_PACKAGE(TIFF NO_MODULE QUIET)
+if (NOT TIFF_FOUND)
+  FIND_PACKAGE(TIFF REQUIRED)
+endif ()
 
 FIND_PACKAGE(PROJ NO_MODULE QUIET)
 if (NOT PROJ_FOUND)
@@ -234,34 +240,6 @@ IF(WITH_JPEG)
 ENDIF()
 
 
-IF(WITH_TIFF)
-    FIND_PACKAGE(TIFF NO_MODULE QUIET)
-    if (NOT TIFF_FOUND)
-      FIND_PACKAGE(TIFF REQUIRED)
-    endif ()
-
-    IF(TIFF_FOUND)
-        # Confirm required API is available
-        INCLUDE(CheckFunctionExists)
-        SET(CMAKE_REQUIRED_LIBRARIES ${TIFF_LIBRARIES})
-
-        CHECK_FUNCTION_EXISTS(TIFFOpen HAVE_TIFFOPEN)
-        IF(NOT HAVE_TIFFOPEN)
-            SET(TIFF_FOUND) # ReSET to NOT found for TIFF library
-            MESSAGE(FATAL_ERROR "Failed to link with libtiff - TIFFOpen function not found")
-        ENDIF()
-
-        CHECK_FUNCTION_EXISTS(TIFFMergeFieldInfo HAVE_TIFFMERGEFIELDINFO)
-        IF(NOT HAVE_TIFFMERGEFIELDINFO)
-            SET(TIFF_FOUND) # ReSET to NOT found for TIFF library
-            MESSAGE(FATAL_ERROR "Failed to link with libtiff - TIFFMergeFieldInfo function not found. libtiff 3.6.0 Beta or later required. Please upgrade or use an older version of libgeotiff")
-        ENDIF()
-
-        TARGET_INCLUDE_DIRECTORIES(${GEOTIFF_LIBRARY_TARGET} PRIVATE ${TIFF_INCLUDE_DIR})
-        TARGET_COMPILE_DEFINITIONS(${GEOTIFF_LIBRARY_TARGET} PRIVATE -DHAVE_TIFF=1)
-    ENDIF(TIFF_FOUND)
-ENDIF(WITH_TIFF)
-
 IF(WITH_ZLIB)
     FIND_PACKAGE(ZLIB REQUIRED )
     IF(ZLIB_FOUND)
@@ -326,6 +304,10 @@ set(CONFIG_PRIVATE_DEPENDENCIES "")
 if(TARGET TIFF::TIFF)
     set(TIFF_LIBRARIES TIFF::TIFF)
     string(APPEND CONFIG_PUBLIC_DEPENDENCIES "find_dependency(TIFF)\n")
+else()
+    # xtiffio.h includes tiffio.h, so consumers need the headers as well.
+    target_include_directories(${GEOTIFF_LIBRARY_TARGET} PUBLIC
+        ${TIFF_INCLUDE_DIRS} ${TIFF_INCLUDE_DIR})
 endif()
 target_link_libraries(${GEOTIFF_LIBRARY_TARGET} PUBLIC
     ${TIFF_LIBRARIES})
@@ -404,7 +386,6 @@ Summary of build options:
    Build man pages:          ${BUILD_MAN}
    Build doc files:          ${BUILD_DOC}
    Build GeoTIFF utilities:  ${WITH_UTILITIES}
-   Build TIFF support:       ${WITH_TIFF}
    Build zlib support:       ${WITH_ZLIB}
    Build JPEG support:       ${WITH_JPEG}
    Build TOWGS84 support:    ${WITH_TOWGS84}
