@@ -141,6 +141,9 @@ int GTIFKeySet(GTIF *gtif, geokey_t keyID, tagtype_t type, int count,...)
         key = gtif->gt_keys+nIndex;
         if (type!=key->gk_type || count > key->gk_count)
         {
+            if (type == TYPE_DOUBLE && count > MAX_VALUES - gtif->gt_ndoubles)
+                return 0;
+
             /* need to reset data pointer */
             key->gk_type = type;
             key->gk_count = count;
@@ -156,7 +159,11 @@ int GTIFKeySet(GTIF *gtif, geokey_t keyID, tagtype_t type, int count,...)
     else
     {
         /* We need to create the key */
-        if (gtif->gt_num_keys == MAX_KEYS) return 0;
+        if (gtif->gt_num_keys >= MAX_KEYS) return 0;
+        if (gtif->gt_nshorts + sizeof(KeyEntry)/sizeof(pinfo_t)
+            > 4 + MAX_VALUES) return 0;
+        if (type == TYPE_DOUBLE && count > MAX_VALUES - gtif->gt_ndoubles)
+            return 0;
         key = gtif->gt_keys + ++gtif->gt_num_keys;
         nIndex = gtif->gt_num_keys;
         gtif->gt_keyindex[ keyID ] = nIndex;
