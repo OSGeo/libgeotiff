@@ -188,8 +188,6 @@ XTIFFClientOpen(const char* name, const char* mode, thandle_t thehandle,
     return tif;
 }
 
-#ifdef HAVE_TIFFClientOpenExt
-
 TIFF*
 XTIFFOpenExt(const char* name, const char* mode, TIFFOpenOptions* opts)
 {
@@ -248,7 +246,6 @@ XTIFFClientOpenExt(const char* name, const char* mode, thandle_t thehandle,
 
     return tif;
 }
-#endif
 
 /**
  * Close a file opened with XTIFFOpen().

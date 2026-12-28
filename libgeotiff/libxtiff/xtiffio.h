@@ -77,12 +77,11 @@ extern TIFF GTIF_DLL * XTIFFClientOpen(const char* name, const char* mode,
                                       TIFFSizeProc,
                                       TIFFMapFileProc, TIFFUnmapFileProc);
 
-#if TIFFLIB_VERSION > 20220520
-/* TIFFClientOpenExt() available in libtiff >= 4.5.0, which is strictly later after 20220520 */
-#define HAVE_TIFFClientOpenExt
+#if TIFFLIB_VERSION <= 20220520
+#error "libtiff >= 4.5.0 required"
 #endif
+#define HAVE_TIFFClientOpenExt
 
-#ifdef HAVE_TIFFClientOpenExt
 extern TIFF GTIF_DLL * XTIFFOpenExt(const char* name, const char* mode, TIFFOpenOptions* opts);
 extern TIFF GTIF_DLL * XTIFFFdOpenExt(int fd, const char* name, const char* mode, TIFFOpenOptions* opts);
 extern TIFF GTIF_DLL * XTIFFClientOpenExt(const char* name, const char* mode,
@@ -92,7 +91,6 @@ extern TIFF GTIF_DLL * XTIFFClientOpenExt(const char* name, const char* mode,
                                           TIFFSizeProc,
                                           TIFFMapFileProc, TIFFUnmapFileProc,
                                           TIFFOpenOptions* opts);
-#endif
 
 #if defined(__cplusplus)
 }
