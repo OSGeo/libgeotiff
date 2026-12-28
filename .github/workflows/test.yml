@@ -37,6 +37,7 @@ jobs:
        shell: bash -l {0}
        run: |
            mkdir build
+           mkdir build_ac
        working-directory: ./libgeotiff
 
      - name: CMake
@@ -73,6 +74,18 @@ jobs:
           ninja
           DESTDIR=tmp-install ninja install
        working-directory: ./libgeotiff/build
+
+     - name: Run tests (Linux)
+       shell: bash -l {0}
+       if: matrix.os == 'ubuntu-latest' && matrix.shared == 'ON'
+
+       run: |
+
+        (cd .. && ./autogen.sh)
+        ../configure
+        make check -j2
+
+       working-directory: ./libgeotiff/build_ac
 
      - name: Generate source distribution
        shell: bash -l {0}
