@@ -1,6 +1,6 @@
 
 makegeo_SOURCES = makegeo.c
-geotifcp_SOURCES = geotifcp.c
+geotifcp_SOURCES = geotifcp.c tiff_tools.c
 listgeo_SOURCES = listgeo.c
 applygeo_SOURCES = applygeo.c
 
