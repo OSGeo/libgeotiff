@@ -16,5 +16,5 @@ AM_CFLAGS = -I../  -I$(srcdir)/.. -I$(srcdir)/../libxtiff $(TIFF_CFLAGS) @PROJ_I
 
 LDADD = ../libgeotiff.la
 
-EXTRA_DIST =    getopt.c
+EXTRA_DIST =    getopt.c tiff_tools.h
 
