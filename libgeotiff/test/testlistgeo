@@ -277,7 +277,7 @@ $EXE ${DATA_DIR}/epsg_27563_allgeokeys.tif >>${OUT}
 echo "" >>${OUT}
 
 # do 'diff' with distribution results
-# after cleaning for avoid spurios result due 
+# after cleaning for avoid spurious result due
 # to different build dir
 sed -e "s/Testing listgeo .*test/Testing listgeo ..\/test/"  -i ${OUT}
 echo "diff ${OUT} with testlistgeo_out.dist"

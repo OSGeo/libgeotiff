@@ -1,7 +1,7 @@
 #!/bin/sh
 # $Id: autogen.sh 61 2007-12-11 20:13:48Z hobu $
 #
-# Autotools boostrapping script
+# Autotools bootstrapping script
 #
 # We deliberately limit this to automake and autoconf since
 # we don't want geo_config.h.in regenerated automatically. 

@@ -118,7 +118,7 @@ char *CPLStrdup( const char * pszString )
 /*                            CPLReadLine()                             */
 /*                                                                      */
 /*      Read a line of text from the given file handle, taking care     */
-/*      to capture CR and/or LF and strip off ... equivelent of         */
+/*      to capture CR and/or LF and strip off ... equivalent of         */
 /*      DKReadLine().  Pointer to an internal buffer is returned.       */
 /*      The application shouldn't free it, or depend on it's value      */
 /*      past the next call to CPLReadLine()                             */
@@ -363,11 +363,11 @@ char ** CSLTokenizeStringComplex( const char * pszString,
 
         int nTokenLen = 0;
 
-        /* Try to find the next delimeter, marking end of token */
+        /* Try to find the next delimiter, marking end of token */
         for( ; *pszString != '\0'; pszString++ )
         {
 
-            /* End if this is a delimeter skip it and break. */
+            /* End if this is a delimiter skip it and break. */
             if( !bInString && strchr(pszDelimiters, *pszString) != NULL )
             {
                 pszString++;

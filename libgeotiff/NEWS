@@ -19,7 +19,7 @@ libgeotiff 1.7.4
 
 * GTIFGetDefn(): add missing normalization of angular units to degree
 
-  Contrary to what the documentation of GTIFDefn::ProjParm[] mentionned,
+  Contrary to what the documentation of GTIFDefn::ProjParm[] mentioned,
   we failed to normalize angular measures to degrees when reading them
   from projection parameters (ProjXXXXXGeoKey's) when ProjCoordTransGeoKey
   was present (but we did normalize them when reading them from the PROJ
@@ -101,7 +101,7 @@ Bug fixes:
 * geo_names.c: Silence warning in GetNameFromDatabase
 * cpl_serv.h: add parenthesis in macro definitions
 * Fix spelling errors
-* geo_normalize.c: set UOMLength from GeogLinearUnits (for geocentic CRS) (GDAL #1595)
+* geo_normalize.c: set UOMLength from GeogLinearUnits (for geocentric CRS) (GDAL #1595)
 * testlistgeo: remove hardcoded path in test output (fixes https://github.com/OSGeo/libgeotiff/issues/16#issuecomment-502267406)
 * Adapt test script for PROJ 6.2 EPSG database (fixes #22)
 * Use unix EOL for cmake related files (fixes #14)
