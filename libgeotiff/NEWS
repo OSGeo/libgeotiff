@@ -1,3 +1,13 @@
+libgeotiff 1.7.5
+----------------
+
+* libtiff >= 4.5.0 is now required
+* geotiffcp: resynchronized with latest libtiff's tiffcp to fix #149
+* libgeotiff: security issues #155, #158, #157, #152, #151, #145 addressed
+* Correct EPSG codes for Polish CS2000 zones 7 and 8 (#156)
+* Fix test failure with PROJ 9.9.1.
+* Compiler warning fixes
+
 libgeotiff 1.7.4
 ----------------
 
