@@ -29,7 +29,7 @@ FOREACH(utility ${GEOTIFF_UTILITIES})
     endif()
 ENDFOREACH()
 
-ADD_EXECUTABLE(geotifcp geotifcp.c ${GETOPT_SOURCE})
+ADD_EXECUTABLE(geotifcp geotifcp.c tiff_tools.c ${GETOPT_SOURCE})
 TARGET_LINK_LIBRARIES(geotifcp
     PRIVATE
     ${GEOTIFF_LIBRARY_TARGET}

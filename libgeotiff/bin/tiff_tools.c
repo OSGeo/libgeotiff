@@ -5,28 +5,54 @@
 /* First, as it may select 64-bit file offsets, which has no effect once a
  * system header has been included.  Without them, a file opened here could
  * not grow beyond 2 GiB on some 32-bit systems. */
-#include "tif_config.h"
 
 #include "tiff_tools.h"
-#include "tiffiop.h"
 
 #include <ctype.h>
 #include <errno.h>
+#include <limits.h>
 #include <math.h>
 #include <stdlib.h>
 #include <sys/stat.h>
 #include <sys/types.h>
 
+#include "xtiffio.h"
+
 /* Cygwin can use the Win32 file functions, but does so only on request. */
-#if defined(USE_WIN32_FILEIO) || (defined(_WIN32) && !defined(__CYGWIN__))
+#if defined(_WIN32) && !defined(__CYGWIN__)
 #include <windows.h>
-#endif
-#ifdef HAVE_IO_H
 #include <io.h>
-#endif
-#ifdef HAVE_UNISTD_H
+#else
+#include <fcntl.h>
 #include <unistd.h>
 #endif
+
+static
+uint64_t _TIFFMultiply64(TIFF *tif, uint64_t first, uint64_t second,
+                         const char *where)
+{
+    if (second && first > UINT64_MAX / second)
+    {
+        TIFFErrorExtR(tif, where, "Integer overflow in %s", where);
+        return 0;
+    }
+
+    return first * second;
+}
+
+static
+tmsize_t _TIFFCastUInt64ToSSize(TIFF *tif, uint64_t val, const char *module)
+{
+    if (val > (uint64_t)TIFF_TMSIZE_T_MAX)
+    {
+        if (tif != NULL && module != NULL)
+        {
+            TIFFErrorExtR(tif, module, "Integer overflow");
+        }
+        return 0;
+    }
+    return (tmsize_t)val;
+}
 
 int TIFFToolsParseMemoryLimitMiB(const char *arg, tmsize_t *limit)
 {
@@ -353,7 +379,7 @@ TIFF *TIFFToolsOpenOutput(const char *path, const char *mode,
     {
         /* Exclusive creation identifies a new file even if writing the TIFF
          * header fails during TIFFFdOpenExt(). */
-#ifdef USE_WIN32_FILEIO
+#if defined(_WIN32) && !defined(__CYGWIN__)
         HANDLE fd = CreateFileA(path, GENERIC_READ | GENERIC_WRITE,
                                 FILE_SHARE_READ | FILE_SHARE_WRITE, NULL,
                                 CREATE_NEW, FILE_ATTRIBUTE_NORMAL, NULL);
@@ -397,5 +423,5 @@ TIFF *TIFFToolsOpenOutput(const char *path, const char *mode,
 
     /* Existing outputs are opened, and truncated unless appending, as usual.
      * This also reports why a new file could not be created. */
-    return TIFFOpenExt(path, mode, opts);
+    return XTIFFOpenExt(path, mode, opts);
 }
