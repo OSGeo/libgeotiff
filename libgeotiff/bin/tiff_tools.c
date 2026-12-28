@@ -387,7 +387,7 @@ TIFF *TIFFToolsOpenOutput(const char *path, const char *mode,
         {
             /* TIFFFdOpenExt() takes a native handle in this configuration. */
             TIFF *output_tif =
-                TIFFFdOpenExt((int)(intptr_t)fd, path, mode, opts);
+                XTIFFFdOpenExt((int)(intptr_t)fd, path, mode, opts);
             if (output_tif == NULL)
             {
                 CloseHandle(fd);
@@ -409,7 +409,7 @@ TIFF *TIFFToolsOpenOutput(const char *path, const char *mode,
         int fd = open(path, flags, 0666);
         if (fd >= 0)
         {
-            TIFF *output_tif = TIFFFdOpenExt(fd, path, mode, opts);
+            TIFF *output_tif = XTIFFFdOpenExt(fd, path, mode, opts);
             if (output_tif == NULL)
             {
                 close(fd);
