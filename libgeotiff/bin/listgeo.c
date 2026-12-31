@@ -286,10 +286,15 @@ static void WriteTFWFile( GTIF * gtif, const char * tif_filename )
         strcat( tfw_filename, ".tfw" );
 
     /*
-     * Compute the coefficients.
+     * Compute the coefficients. A world file refers to the center of the
+     * upper left pixel, which is at (0,0) with RasterPixelIsPoint.
      */
-    double x = 0.5;
-    double y = 0.5;
+    unsigned short raster_type = RasterPixelIsArea;
+    GTIFKeyGetSHORT(gtif, GTRasterTypeGeoKey, &raster_type, 0, 1);
+
+    const double center = (raster_type == RasterPixelIsArea) ? 0.5 : 0.0;
+    double x = center;
+    double y = center;
     if( !GTIFImageToPCS( gtif, &x, &y ) )
     {
         fprintf( stderr, "Unable to translate image to PCS coordinates.\n" );
@@ -299,15 +304,15 @@ static void WriteTFWFile( GTIF * gtif, const char * tif_filename )
     adfCoeff[4] = x;
     adfCoeff[5] = y;
 
-    x = 1.5;
-    y = 0.5;
+    x = center + 1.0;
+    y = center;
     if( !GTIFImageToPCS( gtif, &x, &y ) )
         return;
     adfCoeff[0] = x - adfCoeff[4];
     adfCoeff[1] = y - adfCoeff[5];
 
-    x = 0.5;
-    y = 1.5;
+    x = center;
+    y = center + 1.0;
     if( !GTIFImageToPCS( gtif, &x, &y ) )
         return;
     adfCoeff[2] = x - adfCoeff[4];
